@@ -1,103 +1,120 @@
-import Image from "next/image";
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
+  
+  const eventDate = new Date("2025-10-20T00:00:00").getTime(); 
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    mins: 0,
+    secs: 0,
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const diff = eventDate - now;
+
+      if (diff <= 0) {
+        clearInterval(timer);
+        setTimeLeft({ days: 0, hours: 0, mins: 0, secs: 0 });
+      } else {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        setTimeLeft({ days, hours, mins, secs });
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+
+  
+  const highlights = [
+    {
+      title: "Hackathon",
+      desc: "Show off your coding skills in a 24-hour challenge.",
+    },
+    {
+      title: "Cultural Night",
+      desc: "Dance, music, and performances from across the campus.",
+    },
+    {
+      title: "Tech Expo",
+      desc: "Explore futuristic innovations and student projects.",
+    },
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="bg-gray-900 text-white min-h-screen flex flex-col items-center">
+      
+      <section className="flex flex-col items-center justify-center h-[80vh] text-center px-4">
+        <h1 className="text-6xl font-extrabold text-white">
+          Welcome to <span className="text-indigo-400">Fest2K25</span>
+        </h1>
+        <p className="text-gray-300 text-2xl mt-4 italic">
+          Three Days of Tech, Culture & Innovation
+        </p>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="mt-8 space-x-4">
+          <Link
+            href="/Event/main"
+            className="px-8 py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Explore Events
+          </Link>
+          <Link
+            href="/Schedule"
+            className="px-8 py-3 border border-indigo-500 text-indigo-300 rounded-lg hover:bg-indigo-900/50 transition"
           >
-            Read our docs
-          </a>
+            View Schedule
+          </Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className="bg-gray-800 w-full max-w-3xl p-6 rounded-xl shadow-lg text-center mb-12">
+        <h2 className="text-3xl font-bold text-indigo-400 mb-4">
+          Countdown to Fest2K25
+        </h2>
+        <div className="flex justify-center gap-6 text-2xl">
+          <div>
+            <span className="font-bold">{timeLeft.days}</span>
+            <p className="text-gray-400 text-sm">Days</p>
+          </div>
+          <div>
+            <span className="font-bold">{timeLeft.hours}</span>
+            <p className="text-gray-400 text-sm">Hours</p>
+          </div>
+          <div>
+            <span className="font-bold">{timeLeft.mins}</span>
+            <p className="text-gray-400 text-sm">Minutes</p>
+          </div>
+          <div>
+            <span className="font-bold">{timeLeft.secs}</span>
+            <p className="text-gray-400 text-sm">Seconds</p>
+          </div>
+        </div>
+      </section>
+      <section className="w-full max-w-5xl mb-12 px-4">
+        <h2 className="text-3xl font-bold text-indigo-400 text-center mb-8">
+          Event Highlights
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {highlights.map((h, index) => (
+            <div
+              key={index}
+              className="bg-gray-800 p-6 rounded-xl shadow-md hover:scale-105 transition"
+            >
+              <h3 className="text-2xl font-semibold mb-2">{h.title}</h3>
+              <p className="text-gray-400">{h.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
